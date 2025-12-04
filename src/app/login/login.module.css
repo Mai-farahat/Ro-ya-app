@@ -1,0 +1,148 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.bgGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(45, 27, 105, 0.8) 0%, transparent 70%);
+    filter: blur(100px);
+    z-index: -1;
+}
+
+.cardWrapper {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.logoWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.logoIcon {
+    color: var(--secondary-color);
+    filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+}
+
+.logoText {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, var(--text-primary), var(--secondary-color));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card {
+    width: 100%;
+}
+
+.title {
+    font-size: 1.75rem;
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.error {
+    background: rgba(255, 95, 109, 0.1);
+    color: #FF5F6D;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-align: center;
+    border: 1px solid rgba(255, 95, 109, 0.2);
+}
+
+.forgotPassword {
+    text-align: right;
+    font-size: 0.85rem;
+}
+
+.forgotPassword a {
+    color: var(--accent-color);
+    transition: color 0.2s;
+}
+
+.forgotPassword a:hover {
+    color: var(--secondary-color);
+}
+
+.submitBtn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 24px 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.divider span {
+    padding: 0 16px;
+}
+
+.googleBtn {
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.link {
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.link:hover {
+    text-decoration: underline;
+}

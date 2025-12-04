@@ -1,0 +1,55 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.inputContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+    font-family: var(--font-inter);
+}
+
+.input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(127, 91, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.hasIcon {
+    padding-left: 44px;
+}
+
+.icon {
+    position: absolute;
+    left: 16px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.input:focus+.icon,
+.input:not(:placeholder-shown)+.icon {
+    color: var(--accent-color);
+}

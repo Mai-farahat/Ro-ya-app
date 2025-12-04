@@ -1,0 +1,122 @@
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.title {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.uploadCard {
+    width: 100%;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropZone {
+    width: 100%;
+    height: 100%;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 60px;
+    transition: all 0.3s;
+}
+
+.dropZone.dragging {
+    border-color: var(--secondary-color);
+    background: rgba(0, 229, 255, 0.05);
+}
+
+.iconWrapper {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-color);
+    margin-bottom: 8px;
+}
+
+.dropZone h3 {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+.dropZone p {
+    color: var(--text-secondary);
+}
+
+.hint {
+    font-size: 0.85rem;
+    margin-top: 16px;
+}
+
+.filePreview {
+    width: 100%;
+    padding: 40px;
+}
+
+.fileInfo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 32px;
+}
+
+.fileIcon {
+    color: var(--success-color);
+}
+
+.fileInfo h4 {
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.fileInfo p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.removeBtn {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.removeBtn:hover {
+    text-decoration: underline;
+}
+
+.uploadBtn {
+    width: 100%;
+}
+
+.progressWrapper {
+    margin-top: 20px;
+}
