@@ -2,41 +2,46 @@
 
 import React from "react";
 import Button from "@/components/ui/Button";
-import { Bell, Plus, ChevronDown } from "lucide-react";
+import { Upload, Bell, Globe, User } from "lucide-react";
 import styles from "./TopBar.module.css";
 
-const TopBar = () => {
+export default function TopBar() {
     return (
-        <header className={styles.topbar}>
+        <div className={styles.topBar}>
             <div className={styles.left}>
-                <h2 className={styles.pageTitle}>Sales Data Q1 2025</h2>
-                <span className={styles.status}>Last updated: Just now</span>
+                <div className={styles.pageInfo}>
+                    <h1 className={styles.pageTitle}>Q4 2024 Sales Data</h1>
+                    <span className={styles.status}>
+                        <span className={styles.statusDot} />
+                        Live - Last updated 2 min ago
+                    </span>
+                </div>
             </div>
 
             <div className={styles.right}>
-                <Button size="sm" icon={<Plus size={16} />}>
+                <Button variant="outline" size="sm" icon={<Upload size={18} />}>
                     New Upload
                 </Button>
 
-                <div className={styles.divider} />
-
                 <button className={styles.iconBtn}>
                     <Bell size={20} />
-                    <span className={styles.badge} />
+                    <span className={styles.badge}>3</span>
                 </button>
 
-                <div className={styles.languageToggle}>
-                    <span>EN</span>
-                </div>
+                <button className={styles.iconBtn}>
+                    <Globe size={20} />
+                </button>
 
-                <div className={styles.profile}>
-                    <div className={styles.avatar}>MA</div>
-                    <span className={styles.name}>Mai Al-Ahmed</span>
-                    <ChevronDown size={16} className={styles.chevron} />
+                <div className={styles.userProfile}>
+                    <div className={styles.avatar}>
+                        <User size={18} />
+                    </div>
+                    <div className={styles.userInfo}>
+                        <span className={styles.userName}>Demo User</span>
+                        <span className={styles.userRole}>Admin</span>
+                    </div>
                 </div>
             </div>
-        </header>
+        </div>
     );
-};
-
-export default TopBar;
+}

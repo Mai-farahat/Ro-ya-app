@@ -1,0 +1,292 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    position: relative;
+    min-height: 100%;
+}
+
+.header {
+    margin-bottom: 8px;
+    z-index: 1;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+/* KPI Cards */
+.kpiGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    z-index: 1;
+}
+
+.kpiCard {
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.kpiIcon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kpiIcon.success {
+    background: rgba(0, 200, 150, 0.1);
+    color: var(--success-color);
+}
+
+.kpiIcon.secondary {
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--secondary-color);
+}
+
+.kpiIcon.accent {
+    background: rgba(127, 91, 255, 0.1);
+    color: var(--accent-color);
+}
+
+.kpiIcon.warning {
+    background: rgba(255, 188, 5, 0.1);
+    color: var(--warning-color);
+}
+
+.kpiContent {
+    flex: 1;
+}
+
+.kpiTitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.kpiValue {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.kpiSubtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.kpiNote {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.trend {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+.trend.up {
+    color: var(--success-color);
+}
+
+/* Charts */
+.chartsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 24px;
+    z-index: 1;
+}
+
+.chartCard {
+    padding: 24px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chartHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chartHeader h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.menuBtn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.menuBtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.chartPlaceholder {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.lineChart,
+.barChart {
+    display: flex;
+    gap: 40px;
+    align-items: flex-end;
+    height: 200px;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.line {
+    flex: 1;
+    background: linear-gradient(180deg, var(--secondary-color), var(--accent-color));
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+}
+
+.line span {
+    font-size: 0.75rem;
+    color: white;
+    font-weight: 600;
+}
+
+.barChart {
+    gap: 20px;
+}
+
+.barWrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+}
+
+.bar {
+    width: 100%;
+    background: linear-gradient(180deg, var(--accent-color), var(--secondary-color));
+    border-radius: 8px 8px 0 0;
+}
+
+.barWrapper span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.donutChart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+}
+
+.donut {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent-color) 0deg 230deg,
+            var(--secondary-color) 230deg 360deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.donut::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: var(--glass-bg);
+    border-radius: 50%;
+}
+
+.donut span,
+.donut p {
+    position: relative;
+    z-index: 1;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.donut span {
+    font-size: 1.5rem;
+}
+
+.donut p {
+    font-size: 0.75rem;
+}
+
+.chartLabel {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.customPanel {
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(0, 229, 255, 0.05);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 1200px) {
+    .chartsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .kpiGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpiValue {
+        font-size: 1.5rem;
+    }
+}

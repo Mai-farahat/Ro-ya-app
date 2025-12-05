@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
 import { ArrowRight, PlayCircle } from "lucide-react";
@@ -38,12 +39,16 @@ const HeroSection = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.4 }}
                     >
-                        <Button variant="primary" size="lg" icon={<ArrowRight size={20} />}>
-                            Try Live Demo
-                        </Button>
-                        <Button variant="outline" size="lg" icon={<PlayCircle size={20} />}>
-                            How it works
-                        </Button>
+                        <Link href="/dashboard">
+                            <Button size="lg" icon={<ArrowRight size={20} />}>
+                                Try Live Demo
+                            </Button>
+                        </Link>
+                        <a href="#how-it-works">
+                            <Button variant="outline" size="lg" icon={<PlayCircle size={20} />}>
+                                How it works
+                            </Button>
+                        </a>
                     </motion.div>
                 </div>
 

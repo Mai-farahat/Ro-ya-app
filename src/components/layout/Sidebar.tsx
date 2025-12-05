@@ -11,16 +11,20 @@ import {
     FileText,
     Settings,
     LogOut,
-    Eye
+    Eye,
+    TrendingUp,
+    BarChart3
 } from "lucide-react";
 import styles from "./Sidebar.module.css";
 
 const navItems = [
-    { icon: <UploadCloud size={20} />, label: "Upload Data", href: "/dashboard/upload" },
-    { icon: <LayoutDashboard size={20} />, label: "Dashboard", href: "/dashboard" },
+    { icon: <UploadCloud size={20} />, label: "Data Connection", href: "/dashboard/upload" },
+    { icon: <TrendingUp size={20} />, label: "Data Preview", href: "/dashboard/tmg-preview" },
+    { icon: <LayoutDashboard size={20} />, label: "Data Overview", href: "/dashboard" },
+    { icon: <BarChart3 size={20} />, label: "Dashboard", href: "/dashboard/tmg-studio" },
+    { icon: <FileText size={20} />, label: "Reports", href: "/dashboard/reports" },
     { icon: <Database size={20} />, label: "My Datasets", href: "/dashboard/datasets" },
     { icon: <MessageSquare size={20} />, label: "AI Chat", href: "/dashboard/chat" },
-    { icon: <FileText size={20} />, label: "Reports", href: "/dashboard/reports" },
 ];
 
 const Sidebar = () => {
@@ -38,7 +42,7 @@ const Sidebar = () => {
 
             <aside className={`${styles.sidebar} ${isOpen ? styles.open : ""}`}>
                 <div className={styles.logoWrapper}>
-                    <Eye size={32} className={styles.logoIcon} />
+                    <img src="/roya-logo.jpg" alt="Ro'ya Logo" className={styles.logoIcon} style={{ width: '40px', height: '40px', objectFit: 'contain', mixBlendMode: 'screen' }} />
                     <h1 className={styles.logoText}>Ro’ya</h1>
                     <button
                         className={styles.closeBtn}

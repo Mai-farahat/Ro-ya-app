@@ -1,0 +1,315 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 40px 20px;
+}
+
+.bgWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.bgGradient {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, #2D1B69 0%, #0B0F1A 70%);
+}
+
+.gridPattern {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(50px, 50px);
+    }
+}
+
+.particlesContainer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 4px var(--secondary-color);
+}
+
+.container {
+    max-width: 1400px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.floatingEye {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.eyeGlow {
+    position: relative;
+    color: var(--secondary-color);
+    filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.8));
+}
+
+.scanLine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--secondary-color);
+    animation: scan 3s ease-in-out infinite;
+}
+
+@keyframes scan {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateY(64px);
+        opacity: 1;
+    }
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.glowText {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.5));
+    animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.5));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 40px rgba(127, 91, 255, 0.8));
+    }
+}
+
+.subtitle {
+    display: block;
+    font-size: 2.5rem;
+    color: var(--text-secondary);
+    margin-top: 16px;
+}
+
+.description {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.highlight {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.ctaButtons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.primaryCta {
+    background: linear-gradient(135deg, var(--accent-color), #9D7FFF);
+    box-shadow: 0 0 40px rgba(127, 91, 255, 0.6);
+    border: none;
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 40px rgba(127, 91, 255, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 60px rgba(127, 91, 255, 0.9);
+    }
+}
+
+.secondaryCta {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.secondaryCta:hover {
+    background: rgba(0, 229, 255, 0.1);
+}
+
+.visualization {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+}
+
+.excelSheet {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.excelRow {
+    display: flex;
+    gap: 8px;
+}
+
+.cell {
+    width: 60px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.transformArrow {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.chartPreview {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+}
+
+.miniChart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 100px;
+}
+
+.chartBar {
+    width: 20px;
+    background: linear-gradient(180deg, var(--secondary-color), var(--accent-color));
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+        text-align: center;
+    }
+
+    .title {
+        font-size: 3rem;
+    }
+
+    .subtitle {
+        font-size: 2rem;
+    }
+
+    .floatingEye {
+        top: -80px;
+    }
+
+    .ctaButtons {
+        justify-content: center;
+    }
+
+    .visualization {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .transformArrow {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.5rem;
+    }
+
+    .description {
+        font-size: 1.1rem;
+    }
+}

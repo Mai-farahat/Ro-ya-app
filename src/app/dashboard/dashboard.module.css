@@ -2,65 +2,86 @@
     display: flex;
     flex-direction: column;
     gap: 32px;
+    position: relative;
+    min-height: 100%;
 }
 
 .metricsGrid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 24px;
+    gap: 20px;
+    z-index: 1;
 }
 
 .metricCard {
     padding: 24px;
-}
-
-.metricHeader {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 16px;
-}
-
-.metricLabel {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s ease;
+    height: 100%;
 }
 
 .metricIcon {
-    padding: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
 }
 
-.metricValue {
-    font-size: 2rem;
+.metricContent h3 {
+    font-size: 1.75rem;
     font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
-.metricChange {
-    font-size: 0.85rem;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.positive {
-    color: var(--success-color);
-}
-
-.negative {
-    color: var(--danger-color);
-}
-
-.changeLabel {
+.metricContent p {
     color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 4px;
 }
 
+.metricLabel {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* AI Insight Card */
 .insightCard {
-    border: 1px solid var(--accent-color);
-    background: linear-gradient(90deg, rgba(127, 91, 255, 0.1) 0%, rgba(21, 26, 44, 0.6) 100%);
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(127, 91, 255, 0.1), rgba(0, 229, 255, 0.05));
+    border: 1px solid rgba(127, 91, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.insightCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
 }
 
 .insightHeader {
@@ -70,114 +91,173 @@
     margin-bottom: 16px;
 }
 
-.aiIcon {
-    position: relative;
-    color: var(--accent-color);
+.aiIconWrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 0 15px rgba(127, 91, 255, 0.4);
 }
 
-.pulse {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: var(--accent-color);
-    border-radius: 50%;
-    opacity: 0.5;
-    animation: pulse 2s infinite;
+.aiIcon {
+    color: white;
 }
 
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-        opacity: 0.5;
-    }
-
-    100% {
-        transform: scale(2);
-        opacity: 0;
-    }
-}
-
-.insightText {
+.insightHeader h3 {
     font-size: 1.1rem;
-    line-height: 1.6;
     color: var(--text-primary);
 }
 
-.highlight {
-    color: var(--secondary-color);
-    font-weight: 600;
+.confidence {
+    font-size: 0.8rem;
+    color: var(--success-color);
+    background: rgba(0, 200, 150, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
 }
 
+.insightText {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.insightText strong {
+    color: var(--text-primary);
+}
+
+.insightAction {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    transition: gap 0.2s;
+}
+
+.insightAction:hover {
+    gap: 12px;
+    text-decoration: underline;
+}
+
+/* Charts Grid */
 .chartsGrid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
     gap: 24px;
+    z-index: 1;
 }
 
 .chartCard {
+    padding: 24px;
     min-height: 300px;
     display: flex;
     flex-direction: column;
 }
 
-.chartHeader {
+.chartCard h3 {
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.chart {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+}
+
+/* Region Chart */
+.regionChart {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.regionItem {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.regionBar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.regionFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+}
+
+.regionInfo {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
+    font-size: 0.9rem;
 }
 
-.chartHeader h3 {
-    font-size: 1.1rem;
-    color: var(--text-primary);
-}
-
-.chartIcon {
+.regionName {
     color: var(--text-secondary);
 }
 
-.chartPlaceholder {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+.regionValue {
+    color: var(--text-primary);
+    font-weight: 600;
 }
 
-.lineChart {
-    width: 100%;
-    height: 100%;
+.regionGrowth {
+    font-size: 0.8rem;
 }
 
-.chartSvg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+/* Floating Eye */
+.floatingEye {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--secondary-color);
+    filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+    z-index: 0;
+    opacity: 0.5;
 }
 
-.pieChart {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: conic-gradient(var(--secondary-color) 0% 40%,
-            var(--accent-color) 40% 70%,
-            var(--success-color) 70% 100%);
-    position: relative;
-}
-
-.pieChart::after {
-    content: "";
+.scanLine {
     position: absolute;
     top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 60%;
-    height: 60%;
-    background: var(--background-card);
-    border-radius: 50%;
+    left: -50%;
+    width: 200%;
+    height: 2px;
+    background: var(--secondary-color);
+    opacity: 0.5;
+    box-shadow: 0 0 10px var(--secondary-color);
+    animation: scanLine 3s linear infinite;
+}
+
+@keyframes scanLine {
+    0% {
+        transform: translateY(-20px) scaleX(0.5);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateY(0) scaleX(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(20px) scaleX(0.5);
+        opacity: 0;
+    }
 }
 
 @media (max-width: 768px) {

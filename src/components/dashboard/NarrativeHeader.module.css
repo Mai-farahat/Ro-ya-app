@@ -1,0 +1,81 @@
+.container {
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 2;
+}
+
+.greeting {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.greeting h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.name {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(127, 91, 255, 0.15);
+    border: 1px solid rgba(127, 91, 255, 0.3);
+    border-radius: 20px;
+    color: var(--accent-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(127, 91, 255, 0.2);
+}
+
+.summary {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 800px;
+    line-height: 1.6;
+}
+
+.highlight {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--success-color);
+    font-weight: 600;
+    margin: 0 4px;
+}
+
+.alert {
+    color: var(--warning-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .greeting {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .greeting h1 {
+        font-size: 1.75rem;
+    }
+}

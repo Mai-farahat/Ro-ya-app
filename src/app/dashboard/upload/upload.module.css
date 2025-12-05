@@ -1,5 +1,5 @@
 .container {
-    max-width: 800px;
+    max-width: 1000px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -7,17 +7,225 @@
     padding-top: 40px;
 }
 
-.title {
-    font-size: 2rem;
-    margin-bottom: 8px;
-    color: var(--text-primary);
-}
-
-.subtitle {
-    color: var(--text-secondary);
+.header {
+    text-align: center;
     margin-bottom: 40px;
 }
 
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+/* Options Grid */
+.optionsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.optionCard {
+    padding: 32px 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.optionCard:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+    box-shadow: 0 10px 30px -10px rgba(0, 229, 255, 0.2);
+}
+
+.optionIcon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.optionCard.secondary .optionIcon {
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--secondary-color);
+}
+
+.optionCard.accent .optionIcon {
+    background: rgba(127, 91, 255, 0.1);
+    color: var(--accent-color);
+}
+
+.optionCard.success .optionIcon {
+    background: rgba(0, 200, 150, 0.1);
+    color: var(--success-color);
+}
+
+.optionCard.warning .optionIcon {
+    background: rgba(255, 188, 5, 0.1);
+    color: var(--warning-color);
+}
+
+.optionCard:hover .optionIcon {
+    transform: scale(1.1);
+}
+
+.optionTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.optionDesc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.selectArrow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    color: var(--text-primary);
+}
+
+.optionCard:hover .selectArrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Connection Content */
+.connectionContent {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.backBtn {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 8px 0;
+    transition: color 0.2s;
+}
+
+.backBtn:hover {
+    color: var(--text-primary);
+}
+
+/* Form Styles */
+.formCard {
+    padding: 32px;
+}
+
+.formCard h3 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.formGroup label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.input,
+.select {
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.input:focus,
+.select:focus {
+    border-color: var(--secondary-color);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.connectBtn {
+    margin-top: 12px;
+    width: 100%;
+}
+
+/* Cloud Options */
+.cloudOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cloudBtn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cloudBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--secondary-color);
+}
+
+/* File Upload Styles (Reused/Updated) */
 .uploadCard {
     width: 100%;
     min-height: 400px;
