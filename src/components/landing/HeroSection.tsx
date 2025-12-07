@@ -39,16 +39,12 @@ const HeroSection = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.4 }}
                     >
-                        <Link href="/dashboard">
-                            <Button size="lg" icon={<ArrowRight size={20} />}>
-                                Try Live Demo
-                            </Button>
-                        </Link>
-                        <a href="#how-it-works">
-                            <Button variant="outline" size="lg" icon={<PlayCircle size={20} />}>
-                                How it works
-                            </Button>
-                        </a>
+                        <Button size="lg" icon={<ArrowRight size={20} />} as={Link} href="/dashboard">
+                            Try Live Demo
+                        </Button>
+                        <Button variant="outline" size="lg" icon={<PlayCircle size={20} />} as={Link} href="#how-it-works">
+                            How it works
+                        </Button>
                     </motion.div>
                 </div>
 

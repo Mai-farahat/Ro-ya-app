@@ -9,6 +9,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     size?: "sm" | "md" | "lg";
     children: React.ReactNode;
     icon?: React.ReactNode;
+    as?: React.ElementType;
+    href?: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -17,18 +19,24 @@ const Button: React.FC<ButtonProps> = ({
     children,
     icon,
     className = "",
+    as,
+    href,
     ...props
 }) => {
+    const Element = as || (href ? "a" : "button");
+    const MotionComponent = motion(Element as any);
+
     return (
-        <motion.button
+        <MotionComponent
             className={`${styles.button} ${styles[variant]} ${styles[size]} ${className}`}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            {...(props as any)}
+            href={href}
+            {...props}
         >
             {children}
             {icon && <span className={styles.icon}>{icon}</span>}
-        </motion.button>
+        </MotionComponent>
     );
 };
 

@@ -97,13 +97,11 @@ const EnhancedHero = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
                     >
-                        <Link href="/dashboard">
-                            <Button size="lg" className={styles.primaryCta}>
-                                <Sparkles size={20} />
-                                Try Live Demo
-                            </Button>
-                        </Link>
-                        <Button size="lg" variant="outline" className={styles.secondaryCta}>
+                        <Button size="lg" className={styles.primaryCta} as={Link} href="/dashboard">
+                            <Sparkles size={20} />
+                            Try Live Demo
+                        </Button>
+                        <Button size="lg" variant="outline" className={styles.secondaryCta} as={Link} href="#how-it-works">
                             Watch How It Works
                             <motion.div
                                 animate={{ x: [0, 5, 0] }}
